@@ -9,7 +9,7 @@ private:
     int _anio;
 
 public:
-    Fecha(int d=0, int m=0, int a=0);
+    Fecha(int d=1, int m=1, int a=2000);
 
     void mostrar();
     void cargar();

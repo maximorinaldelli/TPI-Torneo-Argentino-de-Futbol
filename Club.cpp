@@ -22,6 +22,12 @@ void Club::mostrar()
     cout<<"Presidente: "<<_presidente<<endl;
     cout<<"Director tecnico: "<<_dt<<endl;
     cout<<"Cantidad de titulos: "<<_cantTitulos<<endl;
+    if(_estado)
+    {
+        cout<<"Estado: Activo"<<endl;
+    }else{
+    cout<<"Estado: Inactivo"<<endl;
+    }
     cout<<"***************************************"<<endl;
 
 }

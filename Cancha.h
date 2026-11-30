@@ -12,6 +12,7 @@ private:
     bool _estado;
 
 public:
+    Cancha(int id = -1,int idc=-1,int cap=-1,const char* dir="null",const char* nom="null", bool est = true);
     void cargar(bool mod);
     void mostrar();
 

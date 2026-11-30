@@ -15,7 +15,8 @@ private:
     bool _estado;
 
 public:
-    Contrato(int id=-1,Fecha fi=Fecha(), Fecha ff=Fecha(), float monto=-1,const char* obj="n",bool est=true);
+    Contrato(int idcon=-1,int idjug=-1,int idclu=-1,Fecha fi=Fecha(), Fecha ff=Fecha(), float monto=-1,float sal=0,const char* obj="n",bool est=true);
+
     void cargar(bool mod);
     void mostrar();
 
@@ -36,7 +37,7 @@ public:
     Fecha getFechaFin();
     float getMontoTransferencia();
     float getSalarioMensual();
-    const char* getObjetiivos();
+    const char* getObjetivos();
     bool getEstado();
 };
 

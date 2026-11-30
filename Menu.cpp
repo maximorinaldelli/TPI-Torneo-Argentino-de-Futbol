@@ -119,9 +119,24 @@ void Menu::menuJugadores()
             system("cls");
             Jugador reg;
             ArchivoJugadores archireg;
+            ArchivoClubes archiclub;
 
             reg.cargar(0);
             system("cls");
+            int pos = archireg.buscarPorId(reg.getIdJugador());
+            if(pos != -1)
+            {
+                cout<<"YA EXISTE JUGADOR CON ESE ID"<<endl;
+                system("pause");
+                break;
+            }
+            if(!archiclub.estaActivo(reg.getIdClub()))
+            {
+                cout<< "CLUB INEXISTENTE O INACTIVO"<<endl;
+                system("pause");
+                break;
+            }
+
             if(archireg.guardarRegistro(reg))
             {
                 cout<< "JUGADOR GUARDADO CORRECTAMENTE."<<endl;
@@ -203,9 +218,8 @@ void Menu::menuJugadores()
             {
                 reg = archireg.leerRegistro(pos);
 
-                cout<< "DATOS ACTUALES: "<<endl;
-
                 system("cls");
+                cout<< "DATOS ACTUALES: "<<endl;
                 reg.mostrar();
                 system("pause");
 
@@ -260,6 +274,11 @@ void Menu::menuJugadores()
         case 0:
             return;
 
+        default:
+            system("cls");
+            cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
+            system("pause");
+            break;
         }
     }
     while(opc!=0);
@@ -291,6 +310,14 @@ void Menu::menuClubes()
             system("cls");
             Club reg;
             reg.cargar(false);
+            int pos = archireg.buscarXId(reg.getIDClub());
+            if(pos != -1)
+            {
+                system("cls");
+                cout<< "YA EXISTE CLUB CON ESE ID."<<endl;
+                system("pause");
+                break;
+            }
             if(archireg.guardarRegistro(reg))
             {
                 system("cls");
@@ -300,7 +327,7 @@ void Menu::menuClubes()
             else
             {
                 system("cls");
-                cout<< "ERROR AL CARGAR EL RGISTRO"<<endl;
+                cout<< "ERROR AL CARGAR EL REGISTRO"<<endl;
                 system("pause");
             }
             break;
@@ -315,7 +342,7 @@ void Menu::menuClubes()
             {
                 system("cls");
                 cout<< "ARCHIVO DE CLUBES VACIO"<<endl;
-                system("pause");
+
             }
             for(int i=0; i<cant; i++)
             {
@@ -338,21 +365,22 @@ void Menu::menuClubes()
             cin>>id;
             int res = archireg.buscarXId(id);
             if(res != -1)
-                reg = archireg.leerRegistro(res);
             {
-                if(reg.getEstado() == true)
-                {
-                    system("cls");
-                    cout<< "CLUB ENCONTRADO: "<<endl;
-                    reg.mostrar();
-                    system("pause");
-                }
-                else
-                {
-                    cout<< "CLUB NO ENCONTRADO O INHABILITADO"<<endl;
-                }
-                break;
+                reg = archireg.leerRegistro(res);
+                system("cls");
+                cout<< "CLUB ENCONTRADO: "<<endl;
+                reg.mostrar();
+                system("pause");
             }
+            else
+            {
+                system("cls");
+                cout<< "CLUB NO ENCONTRADO."<<endl;
+                system("pause");
+            }
+            break;
+
+
         }
 
         case 4:
@@ -389,6 +417,12 @@ void Menu::menuClubes()
                 }
 
             }
+            else
+            {
+                system("cls");
+                cout<< "NO EXISTE CLUB CON ESE ID"<<endl;
+                system("pause");
+            }
             break;
         }
         case 5:
@@ -399,7 +433,14 @@ void Menu::menuClubes()
             cin>>id;
             if(archireg.bajaLogica(id))
             {
+                system("cls");
                 cout<< "CLUB DADO DE BAJA CORRECTAMENTE"<<endl;
+                system("pause");
+            }
+            else
+            {
+                system("cls");
+                cout<< "ERROR AL DAR DE BAJA EL CLUB"<<endl;
                 system("pause");
             }
             break;
@@ -407,6 +448,12 @@ void Menu::menuClubes()
 
         case 0:
             return;
+
+        default:
+            system("cls");
+            cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
+            system("pause");
+            break;
         }
     }
     while(opc!=0);
@@ -436,13 +483,79 @@ void Menu::menuContratos()
         {
             system("cls");
             Contrato reg;
+            Jugador jugreg;
+            ArchivoJugadores archijug;
+            ArchivoClubes archiclub;
+
             reg.cargar(false);
+
+            int pos = archireg.buscarPorId(reg.getIdContrato());
+
+            if(pos != -1)
+            {
+                system("cls");
+                cout<< "YA EXISTE CONTRATO CON ESE ID"<<endl;
+                system("pause");
+                break;
+            }
+
+            int posjugador = archijug.buscarPorId(reg.getIdJugador());
+
+            if(posjugador == -1)
+            {
+                system("cls");
+                cout<< "JUGADOR CON ESE ID INEXISTENTE"<<endl;
+                system("pause");
+                break;
+            }
+
+            jugreg = archijug.leerRegistro(posjugador);
+            if(!jugreg.getEstado())
+            {
+                system("cls");
+                cout<< "JUGADOR INACTIVO"<<endl;
+                system("pause");
+                break;
+            }
+
+            if(!archiclub.estaActivo(reg.getIdClub()))
+            {
+                system("cls");
+                cout<< "CLUB INACTIVO O INEXISTENTE"<<endl;
+                system("pause");
+                break;
+            }
 
             if(archireg.guardarRegistro(reg))
             {
                 system("cls");
-                cout<< "CONTRATO GUARDADO CORRECTAMENTE"<<endl;
-                system("pause");
+                bool baja;
+                int idant = jugreg.getIdContrato();
+
+                if(idant == -1)
+                {
+                    baja = true;
+                }
+                else
+                {
+                    baja = archireg.bajaLogica(idant);
+                }
+
+
+                jugreg.setIdClub(reg.getIdClub());
+                jugreg.setIdContrato(reg.getIdContrato());
+                bool res = archijug.modificaRegistro(jugreg,posjugador);
+
+                if(res && baja)
+                {
+                    cout<< "CONTRATO GUARDADO CORRECTAMENTE"<<endl;
+                    system("pause");
+                }
+                else
+                {
+                    cout<< "ERROR AL MODIFICAR EL REGISTRO DE JUGADOR EN EL ARCHIVO O AL DAR DE BAJA EL CONTRATO ANTERIOR."<<endl;
+                    system("pause");
+                }
             }
             else
             {
@@ -475,6 +588,7 @@ void Menu::menuContratos()
                     reg.mostrar();
                 }
             }
+            system("pause");
             break;
         }
 
@@ -485,9 +599,12 @@ void Menu::menuContratos()
             int id;
             cout<<"INGRESE EL ID DEL CONTRATO BUSCADO"<<endl;
             cin>>id;
-            if(archireg.buscarPorId(id) != -1)
+            int pos = archireg.buscarPorId(id);
+            if( pos != -1)
             {
-                reg.cargar(true);
+                reg = archireg.leerRegistro(pos);
+                reg.mostrar();
+                system("pause");
             }
             else
             {
@@ -510,6 +627,15 @@ void Menu::menuContratos()
             if(pos != -1)
             {
                 reg = archireg.leerRegistro(pos);
+
+                if(!reg.getEstado())
+                {
+                    system("cls");
+                    cout<< "CONTRATO DADO DE BAJA"<<endl;
+                    system("pause");
+                    break;
+                }
+
                 system("cls");
                 cout<< "DATOS ACTUALES: "<<endl;
                 reg.mostrar();
@@ -533,36 +659,6 @@ void Menu::menuContratos()
                 }
 
             }
-            break;
-
-
-
-            break;
-        }
-
-        case 5:
-        {
-            Contrato reg;
-            system("cls");
-            int id;
-            cout<<"INGRESE EL ID DEL CONTRATO A DAR DE BAJA"<<endl;
-            cin>>id;
-
-            if(archireg.buscarPorId(id) != -1)
-            {
-                if(archireg.bajaLogica(id))
-                {
-                    system("cls");
-                    cout<< "DADO DE BAJA CORRECTAMENTE"<<endl;
-                    system("pause");
-                }
-                else
-                {
-                    system("cls");
-                    cout<< "ERROR AL DAR DE BAJA"<<endl;
-                    system("pause");
-                }
-            }
             else
             {
                 system("cls");
@@ -570,9 +666,75 @@ void Menu::menuContratos()
                 system("pause");
             }
             break;
+
+
+
+
+        }
+
+        case 5:
+        {
+            Contrato reg;
+            Jugador jugreg;
+            ArchivoJugadores archijug;
+
+            system("cls");
+            int id;
+            cout<<"INGRESE EL ID DEL CONTRATO A DAR DE BAJA"<<endl;
+            cin>>id;
+
+            int pos = archireg.buscarPorId(id);
+            if(pos == -1)
+            {
+                system("cls");
+                cout<< "NO SE ENCONTRO CONTRATO CON ESE ID"<<endl;
+                system("pause");
+                break;
+            }
+
+            reg = archireg.leerRegistro(pos);
+
+            if(!archireg.bajaLogica(id))
+            {
+                system("cls");
+                cout<< "ERROR AL DAR DE BAJA"<<endl;
+                system("pause");
+                break;
+            }
+
+            system("cls");
+            int posjug = archijug.buscarPorId(reg.getIdJugador());
+
+            if(posjug != -1)
+            {
+                jugreg = archijug.leerRegistro(posjug);
+
+                if(jugreg.getIdContrato() == reg.getIdContrato())
+                {
+                    jugreg.setIdClub(-1);
+                    jugreg.setIdContrato(-1);
+
+                    if(!archijug.modificaRegistro(jugreg, posjug))
+                    {
+                        cout<< "CONTRATO DADO DE BAJA, PERO ERROR AL ACTUALIZAR EL JUGADOR"<<endl;
+                        system("pause");
+                        break;
+                    }
+                }
+            }
+
+            cout<< "CONTRATO DADO DE BAJA CORRECTAMENTE"<<endl;
+            system("pause");
+            break;
         }
         case 0:
             return;
+
+        default:
+            system("cls");
+            cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
+            system("pause");
+            break;
 
         }
 
@@ -607,9 +769,25 @@ void Menu::menuCanchas()
             system("cls");
             Cancha reg;
             ArchivoCancha archireg;
+            ArchivoClubes archiclub;
 
             reg.cargar(0);
             system("cls");
+            int pos = archireg.buscarPorId(reg.getIdCancha());
+
+            if(pos != -1)
+            {
+                cout<< "YA EXISTE CANCHA CON ESE ID"<<endl;
+                system("pause");
+                break;
+            }
+
+            if(!archiclub.estaActivo(reg.getIdClub()))
+            {
+                cout<< "CLUB INACTIVO O INEXISTENTE"<<endl;
+                system("pause");
+                break;
+            }
             if(archireg.guardarRegistro(reg))
             {
                 cout<< "CANCHA GUARDADA CORRECTAMENTE."<<endl;
@@ -641,11 +819,8 @@ void Menu::menuCanchas()
             for(int i=0; i<cant; i++)
             {
                 reg = archireg.leerRegistro(i);
-                if(reg.getEstado())
-                {
-                    reg.mostrar();
-                    cout<<endl;
-                }
+                reg.mostrar();
+                cout<<endl;
             }
 
             system("pause");
@@ -691,9 +866,9 @@ void Menu::menuCanchas()
             {
                 reg = archireg.leerRegistro(pos);
 
-                cout<< "DATOS ACTUALES: "<<endl;
 
                 system("cls");
+                cout<< "DATOS ACTUALES: "<<endl;
                 reg.mostrar();
                 system("pause");
 
@@ -747,6 +922,12 @@ void Menu::menuCanchas()
         break;
         case 0:
             return;
+
+        default:
+            system("cls");
+            cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
+            system("pause");
+            break;
         }
 
 
@@ -781,25 +962,25 @@ bool Menu::esValido(Partido reg)
         system("pause");
         return false;
     }
-        Club vis, loc;
+    Club vis, loc;
 
-        loc = archiclu.leerRegistro(posL);
-        vis = archiclu.leerRegistro(posV);
+    loc = archiclu.leerRegistro(posL);
+    vis = archiclu.leerRegistro(posV);
 
-        if(!loc.getEstado())
-        {
-            system("cls");
-            cout<< "EQUIPO LOCAL INACTIVO"<<endl;
-            system("pause");
-            return false;
-        }
-        if(!vis.getEstado())
-        {
-            system("cls");
-            cout<< "EQUIPO VISITANTE INACTIVO"<<endl;
-            system("pause");
-            return false;
-        }
+    if(!loc.getEstado())
+    {
+        system("cls");
+        cout<< "EQUIPO LOCAL INACTIVO"<<endl;
+        system("pause");
+        return false;
+    }
+    if(!vis.getEstado())
+    {
+        system("cls");
+        cout<< "EQUIPO VISITANTE INACTIVO"<<endl;
+        system("pause");
+        return false;
+    }
 
     return true;
 }
@@ -828,7 +1009,7 @@ void Menu::menuPartidos()
             system("cls");
             Partido reg;
             ArchivoPartidos archireg;
-            ArchivoClubes archiclu;
+
 
             reg.cargar(0);
             system("cls");
@@ -839,7 +1020,10 @@ void Menu::menuPartidos()
                 system("pause");
                 break;
             }
-            if(!esValido(reg)){break;}
+            if(!esValido(reg))
+            {
+                break;
+            }
 
             if(archireg.guardarRegistro(reg))
             {
@@ -928,7 +1112,10 @@ void Menu::menuPartidos()
                 system("pause");
 
                 reg.cargar(1);
-                if(!esValido(reg)){break;}
+                if(!esValido(reg))
+                {
+                    break;
+                }
                 bool res = archireg.modificarRegistro(reg,pos);
 
                 if(res)
@@ -982,6 +1169,8 @@ void Menu::menuPartidos()
             system("cls");
             cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
             system("pause");
+            break;
+
         }
 
 
@@ -1014,12 +1203,15 @@ void Menu::menuGoles()
             ArchivoPartidos partarchi;
             ArchivoJugadores jugarchi;
             ArchivoGoles archigol;
+
             int cant = partarchi.contarRegistros();
+
             if(cant == 0)
             {
                 cout<< "ARCHIVO DE PARTIDOS VACIO. PRIMERO DEBE CARGAR LOS PARTIDOS"<<endl;
                 return;
             }
+
             Gol reg;
             reg.cargar(false);
 
@@ -1185,13 +1377,12 @@ void Menu::menuGoles()
         }
         case 0:
             return;
-
+        default:
+            system("cls");
+            cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
+            system("pause");
+            break;
         }
-
-
-
-
-
     }
     while(opc!=0);
 }
@@ -1213,9 +1404,17 @@ void Menu::menuReportes()
         cout<<"INGRESE UNA OPCION:"<<endl;
         cin>>opc;
 
+        switch(opc)
+        {
+
+    default:
+        system("cls");
+        cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
+        system("pause");
+        break;
 
 
-
+        }
 
 
 

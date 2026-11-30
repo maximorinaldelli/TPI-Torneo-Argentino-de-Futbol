@@ -4,6 +4,17 @@
 
 using namespace std;
 
+Cancha::Cancha(int id,int idc, int cap,const char* dir,const char* nom, bool est)
+{
+    _idCancha = id;
+    _idClub = idc;
+    _estado = est;
+    _capacidad = cap;
+    strcpy(_nombre,nom);
+    strcpy(_direccion,dir);
+
+}
+
 void Cancha::cargar(bool mod)
 {
 
@@ -15,10 +26,13 @@ void Cancha::cargar(bool mod)
     cin>>_idClub;
     cout<< "Capacidad: "<<endl;
     cin>> _capacidad;
+
+    cin.ignore();
+
     cout<< "Direccion: " <<endl;
-    _direccion;
+    cin.getline(_direccion,40);
     cout<< "Nombre: "<<endl;
-    _nombre;
+    cin.getline(_nombre,50);
     cout<< "********************************************"<<endl;
 
     }else{
@@ -27,10 +41,14 @@ void Cancha::cargar(bool mod)
     cin>>_idClub;
     cout<< "Capacidad: "<<endl;
     cin>> _capacidad;
+
+    cin.ignore();
+
     cout<< "Direccion: " <<endl;
-    _direccion;
+    cin.getline(_direccion,40);
     cout<< "Nombre: "<<endl;
-    _nombre;
+    cin.getline(_nombre,50);
+
     cout<< "********************************************"<<endl;
     }
 
@@ -43,6 +61,12 @@ void Cancha::mostrar()
     cout<< "Capacidad: "<<_capacidad<<endl;
     cout<< "Direccion: " <<_direccion<<endl;
     cout<< "Nombre: "<<_nombre<<endl;
+    if(_estado)
+    {
+        cout<< "Estado: Activo"<<endl;
+    }else{
+    cout<< "Estado: Inactivo"<<endl;
+    }
     cout<< "********************************************"<<endl;
 
 }

@@ -18,11 +18,23 @@ Jugador::Jugador(int idj,int idc,int idcon,int dors,const char* nom,const char* 
 
 void Jugador::mostrar()
 {
+    cout<< "******************************************"<<endl;
     cout <<"Nombre: "<<_nombre  <<endl;
     cout <<"Apellido: "<<_apellido  <<endl;
     cout <<"ID Jugador: "<<_idJugador  <<endl;
     cout <<"ID del Club: "<<_idClub  <<endl;
     cout <<"Dorsal: "<<_dorsal  <<endl;
+    cout <<"Posicion: "<<_posicion  <<endl;
+    cout <<"Fecha de Nacimiento: " <<endl;
+    _fechaNacimiento.mostrar();
+    cout<<endl;
+    if(_estado)
+    {
+        cout<<"Estado: Activo"<<endl;
+    }else{
+    cout<<"Estado: Inactivo"<<endl;
+    }
+    cout<< "******************************************"<<endl;
 }
 
 void Jugador::cargar(bool mod)
@@ -44,6 +56,13 @@ void Jugador::cargar(bool mod)
 
         cout << "Dorsal: " << endl;
         cin >> _dorsal;
+
+        cin.ignore();
+        cout<< "Posicion: "<<endl;
+        cin.getline(_posicion,30);
+
+        cout <<"Fecha de Nacimiento: " <<endl;
+        _fechaNacimiento.cargar();
     }
     else
     {
@@ -55,11 +74,14 @@ void Jugador::cargar(bool mod)
         cout << "Apellido: " << endl;
         cin.getline(_apellido, 30);
 
-        cout << "ID del Club: " << endl;
-        cin >> _idClub;
-
         cout << "Dorsal: " << endl;
         cin >> _dorsal;
+
+        cin.ignore();
+        cout<< "Posicion: "<<endl;
+        cin.getline(_posicion,30);
+        cout <<"Fecha de Nacimiento: "<<endl;
+        _fechaNacimiento.cargar();
     }
 }
 

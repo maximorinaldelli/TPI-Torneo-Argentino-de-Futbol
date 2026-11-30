@@ -145,9 +145,9 @@ void TablaPosiciones::ordenarTabla()
 }
 void TablaPosiciones::mostrarTabla()
 {
-    if(_cant==0)return;
 
     calcularTabla();
+    if(_cant==0)return;
     ordenarTabla();
 
     Club reg;

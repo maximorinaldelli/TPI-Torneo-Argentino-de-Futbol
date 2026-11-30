@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstdlib>
 #include "Fecha.h"
 
 
@@ -11,12 +12,41 @@ Fecha::Fecha(int d, int m, int a)
 
 void Fecha::cargar()
 {
-    std::cout<<"Dia: "<<std::endl;
-    std::cin>>_dia;
-    std::cout<<"Mes: "<<std::endl;
-    std::cin>>_mes;
-    std::cout<<"Anio: "<<std::endl;
-    std::cin>>_anio;
+    int d = 0, m = 0, a = 0;
+    do
+    {
+        std::cout<<"Dia: "<<std::endl;
+        std::cin>>d;
+        if(d<1 || d>31)
+        {
+            std::cout<< "Ingrese un dia valido."<<std::endl;
+            system("pause");
+        }
+    }while(d<1 || d>31);
+    do
+    {
+        std::cout<<"Mes: "<<std::endl;
+        std::cin>>m;
+        if(m<1 || m> 12)
+        {
+            std::cout<<"Ingrese un mes valido. "<<std::endl;
+            system("pause");
+        }
+    }while(m<1 || m>12);
+
+    do
+    {
+        std::cout<<"Anio: "<<std::endl;
+        std::cin>>a;
+        if(a<1700 || a>2027)
+        {
+            std::cout<<"Ingrese un anio valido. "<<std::endl;
+            system("pause");
+        }
+    }while(a < 1700 || a > 2027);
+    setDia(d);
+    setMes(m);
+    setAnio(a);
 
 }
 
@@ -33,6 +63,10 @@ void Fecha::setDia(int dia)
     {
         _dia = dia;
     }
+    else
+    {
+        _dia = -1;
+    }
 }
 
 void Fecha::setMes(int mes)
@@ -41,6 +75,10 @@ void Fecha::setMes(int mes)
     {
         _mes = mes;
     }
+    else
+    {
+        _mes = -1;
+    }
 }
 
 void Fecha::setAnio(int anio)
@@ -48,6 +86,10 @@ void Fecha::setAnio(int anio)
     if(anio > 0)
     {
         _anio = anio;
+    }
+    else
+    {
+        _anio = -1;
     }
 }
 
