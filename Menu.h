@@ -17,6 +17,7 @@ private:
     void menuReportes();
 
     bool esValido(Partido reg);
+    bool cargarGoles(int idpartido, int idequipo, int cantGoles);
 };
 
 

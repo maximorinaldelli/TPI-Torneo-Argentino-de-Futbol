@@ -21,5 +21,6 @@ public:
     Gol leerRegistro(int id);
     int buscarPorId(int idpartido,int idjug, int minu );
     int contarRegistros();
+    int contarGolesActivosXPartido(int idpartido, int idequipo);
 
 };

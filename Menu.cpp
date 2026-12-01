@@ -1178,6 +1178,68 @@ void Menu::menuPartidos()
     while(opc!=0);
 }
 
+bool Menu::cargarGoles(int idpartido, int idequipo, int cantGoles)
+{
+    Gol reg;
+    ArchivoGoles archigol;
+    ArchivoJugadores jugarchi;
+
+    for(int i=0; i<cantGoles; i++)
+    {
+        cout<<"GOL #"<<i+1<<" DE "<<cantGoles<<": "<<endl;
+
+        bool valido;
+
+        do
+        {
+            valido = true;
+            reg.cargar(true);
+            reg.setIdPartido(idpartido);
+            reg.setIdClub(idequipo);
+            if(archigol.buscarPorId(reg.getIdPartido(),reg.getIdJugador(),reg.getMinuto())!= -1)
+            {
+                cout<< "EL GOL INGRESADO YA ESTABA CARGADO"<<endl;
+                system("pause");
+                valido = false;
+            }
+
+            int posJugador = jugarchi.buscarPorId(reg.getIdJugador());
+
+            if(posJugador==-1)
+            {
+                cout<< "EL JUGADOR CON ESE ID NO EXISTE"<<endl;
+                system("pause");
+                valido = false;
+                continue;
+            }
+
+            Jugador regjugador = jugarchi.leerRegistro(posJugador);
+            if(idequipo!=regjugador.getIdClub())
+            {
+                cout<< "EL JUGADOR INGRESADO NO PERTENECE AL CLUB."<<endl;
+                system("pause");
+                valido = false;
+            }
+        }
+        while(!valido);
+
+        if(archigol.guardarRegistro(reg))
+        {
+            system("cls");
+            cout<< "GOL CARGADO CORRECTAMENTE. "<<endl;
+            system("pause");
+        }
+        else
+        {
+            system("cls");
+            cout<< "ERROR AL GUARDAR EL GOL. "<<endl;
+            system("pause");
+            return false;
+        }
+    }
+    return true;
+}
+
 void Menu::menuGoles()
 {
     int opc;
@@ -1201,50 +1263,115 @@ void Menu::menuGoles()
         case 1:
         {
             ArchivoPartidos partarchi;
-            ArchivoJugadores jugarchi;
-            ArchivoGoles archigol;
+            Partido regPartido;
+
+            system("cls");
 
             int cant = partarchi.contarRegistros();
-
             if(cant == 0)
             {
                 cout<< "ARCHIVO DE PARTIDOS VACIO. PRIMERO DEBE CARGAR LOS PARTIDOS"<<endl;
-                return;
-            }
-
-            Gol reg;
-            reg.cargar(false);
-
-            if(archigol.buscarPorId(reg.getIdPartido(),reg.getIdJugador(),reg.getMinuto())!= -1)
-            {
-                cout<< "EL GOL INGRESADO YA ESTABA CARGADO"<<endl;
+                system("pause");
                 break;
             }
+            int idp;
 
-            if(partarchi.buscarPorId(reg.getIdPartido())==-1)
+            cout<< "INGRESE EL ID DEL PARTIDO: "<<endl;
+            cin>>idp;
+
+            int posPartido = partarchi.buscarPorId(idp);
+
+            if(posPartido == -1)
             {
                 cout<< "EL PARTIDO CON ESE ID NO EXISTE"<<endl;
-                break;
-            }
-            if(jugarchi.buscarPorId(reg.getIdJugador())==-1)
-            {
-                cout<< "EL JUGADOR CON ESE ID NO EXISTE"<<endl;
-                break;
-            }
-            if(archigol.guardarRegistro(reg))
-            {
-                system("cls");
-                cout<< "GOL CARGADO CORRECTAMENTE. "<<endl;
                 system("pause");
+                break;
+            }
+
+            regPartido = partarchi.leerRegistro(posPartido);
+
+            if(regPartido.getEstado() == EstadoPartido::PENDIENTE)
+            {
+                cout<< "EL PARTIDO NO SE JUGO TODAVIA"<<endl;
+                system("pause");
+                break;
+            }
+            else if(regPartido.getEstado() == EstadoPartido::BAJA)
+            {
+                cout<< "EL PARTIDO ESTA DADO DE BAJA"<<endl;
+                system("pause");
+                break;
+            }
+
+            int golesTotalesL = regPartido.getCantGolesLocal();
+
+            regPartido.getCantGolesVisita();
+
+            if( golesTotalesL != archigol.contarGolesActivosXPartido(idp, regPartido.getIdLocal()))
+            {
+                int faltantes = golesTotalesL - archigol.contarGolesActivosXPartido(idp,regPartido.getIdLocal());
+                if(cargarGoles(idp,regPartido.getIdLocal(),faltantes))
+                {
+                    system("cls");
+                    cout<< "GOLES FALTANTES CARGADOS CORRECTAMENTE."<<endl;
+                    system("pause");
+                }
+            }
+
+            int cantGL = regPartido.getCantGolesLocal();
+                system("cls");
+                cout<< "GOLES DEL EQUIPO LOCAL: "<<endl;
+
+            if(cantGL == 0)
+            {
+                cout<<"EL EQUIPO LOCAL NO HIZO GOLES EN ESE PARTIDO"<<endl;
+                system("pause");
+            }
+            else if( cargarGoles(idp,regPartido.getIdLocal(),cantGL) )
+            {
+
+                system("cls");
+                cout<< "GOLES DEL LOCAL CARGADOS CORRECTAMENTE"<<endl;
+                system("pause");
+
             }
             else
             {
                 system("cls");
-                cout<< "ERROR AL GUARDAR EL GOL. "<<endl;
+                cout<< "ERROR AL CARGAR LOS GOLES DEL LOCAL"<<endl;
+                system("pause");
+                break;
+            }
+
+            int cantGV = regPartido.getCantGolesVisita();
+                system("cls");
+                cout<< "GOLES DEL EQUIPO VISITANTE: "<<endl;
+
+            if(cantGV == 0)
+            {
+                cout<<"EL EQUIPO VISITANTE NO HIZO GOLES EN ESE PARTIDO"<<endl;
                 system("pause");
             }
+            else if( cargarGoles(idp,regPartido.getIdVisitante(),cantGV) )
+            {
+                system("cls");
+                cout<< "GOLES DEL VISITANTE CARGADOS CORRECTAMENTE"<<endl;
+                system("pause");
+
+            }
+            else
+            {
+                system("cls");
+                cout<< "ERROR AL CARGAR LOS GOLES DEL VISITANTE"<<endl;
+                system("pause");
+                break;
+            }
+
+
             break;
         }
+
+
         case 2:
         {
             int cant = archigol.contarRegistros();
@@ -1407,11 +1534,11 @@ void Menu::menuReportes()
         switch(opc)
         {
 
-    default:
-        system("cls");
-        cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
-        system("pause");
-        break;
+        default:
+            system("cls");
+            cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
+            system("pause");
+            break;
 
 
         }

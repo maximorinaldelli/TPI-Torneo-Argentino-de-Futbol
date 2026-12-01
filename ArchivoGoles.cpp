@@ -82,3 +82,26 @@ int ArchivoGoles::contarRegistros()
     return cant;
 
 }
+
+int ArchivoGoles::contarGolesActivosXPartido(int idpartido, int idequipo)
+{
+    int cantreg = contarRegistros();
+    int contGolesPartido = 0;
+    Gol regGol;
+
+    for(int i=0; i<cantreg;i++)
+    {
+        regGol = leerRegistro(i);
+
+        if(regGol.getIdPartido() == idpartido)
+        {
+            if(regGol.getIdClub()== idequipo)
+            {
+            if(regGol.getEstado()){
+            contGolesPartido++;
+            }
+            }
+        }
+    }
+    return contGolesPartido;
+}
