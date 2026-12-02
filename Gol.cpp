@@ -25,8 +25,7 @@ void Gol::cargarTipo()
         cout << "1: Jugada \n";
         cout << "2: Tiro Libre\n";
         cout << "3: Corner \n";
-        cout << "4: En Contra \n";
-        cout << "5: Penal\n";
+        cout << "4: Penal\n";
         cin >>opc;
         switch(opc)
         {
@@ -36,7 +35,7 @@ void Gol::cargarTipo()
             case 4: setTipo(TipoGol::PENAL);break;
             default: cout<< "Opcion invalida, intente nuevamente\n";break;
         }
-        }while(opc < 1 || opc > 5);
+        }while(opc < 1 || opc > 4);
 }
 void Gol::cargar(bool mod)
 {

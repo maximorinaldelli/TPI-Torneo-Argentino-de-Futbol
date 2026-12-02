@@ -60,7 +60,8 @@ int ArchivoGoles::buscarPorId(int idp, int idj, int minu)
 
         if(reg.getIdPartido() == idp &&
            reg.getIdJugador() == idj &&
-           reg.getMinuto() == minu)
+           reg.getMinuto() == minu   &&
+           reg.getEstado())
         {
 
             return i;
@@ -104,4 +105,41 @@ int ArchivoGoles::contarGolesActivosXPartido(int idpartido, int idequipo)
         }
     }
     return contGolesPartido;
+}
+
+bool ArchivoGoles::bajaLogica(int idp, int idj, int minu)
+{
+    int pos = buscarPorId(idp,idj,minu);
+    Gol reg;
+
+    if (pos == -1)
+    {
+        return false;
+    }
+
+    reg = leerRegistro(pos);
+    reg.setEstado(false);
+    bool res = modificarRegistro(reg,pos);
+    return res;
+}
+
+bool ArchivoGoles::bajaLogicaxPartido(int idp)
+{
+    int cantGoles = contarRegistros();
+
+    Gol reg;
+
+    for(int i=0; i < cantGoles; i++)
+    {
+        reg = leerRegistro(i);
+        if(reg.getIdPartido() == idp && reg.getEstado())
+        {
+            reg.setEstado(false);
+            if(!modificarRegistro(reg,i))
+            {
+                return false;
+            }
+        }
+    }
+    return true;
 }

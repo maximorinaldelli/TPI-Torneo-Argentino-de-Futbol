@@ -148,3 +148,4 @@ int ArchivoClubes::contarActivos()
     fclose(pfile);
     return contador;
 }
+

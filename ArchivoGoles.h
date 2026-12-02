@@ -7,10 +7,6 @@
 class ArchivoGoles
 {
 private:
-    int _IdJugador;
-    int _IdPartido;
-    int _minuto;
-    int _segundo;
     char _nombreArchivo[20];
 
 public:
@@ -18,9 +14,12 @@ public:
 
     bool guardarRegistro(Gol reg);
     bool modificarRegistro(Gol reg,int pos);
+    bool bajaLogica(int idp, int idj, int minu);
+    bool bajaLogicaxPartido(int idp);
     Gol leerRegistro(int id);
     int buscarPorId(int idpartido,int idjug, int minu );
     int contarRegistros();
     int contarGolesActivosXPartido(int idpartido, int idequipo);
+
 
 };
