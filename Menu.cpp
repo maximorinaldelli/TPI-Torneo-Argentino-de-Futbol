@@ -42,6 +42,12 @@ void Menu::menuPrincipal()
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION: ";
         cin>>opc;
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+            opc = -1;
+        }
 
         switch(opc)
         {
@@ -111,6 +117,12 @@ void Menu::menuJugadores()
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
         cin>>opc;
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+            opc = -1;
+        }
 
         switch(opc)
         {
@@ -302,6 +314,12 @@ void Menu::menuClubes()
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
         cin>>opc;
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+            opc = -1;
+        }
 
         switch(opc)
         {
@@ -476,6 +494,12 @@ void Menu::menuContratos()
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
         cin>>opc;
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+            opc = -1;
+        }
 
         switch(opc)
         {
@@ -761,6 +785,12 @@ void Menu::menuCanchas()
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
         cin>>opc;
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+            opc = -1;
+        }
 
         switch(opc)
         {
@@ -819,8 +849,12 @@ void Menu::menuCanchas()
             for(int i=0; i<cant; i++)
             {
                 reg = archireg.leerRegistro(i);
+
+                if(reg.getEstado())
+                {
                 reg.mostrar();
                 cout<<endl;
+                }
             }
 
             system("pause");
@@ -938,16 +972,28 @@ void Menu::menuCanchas()
 bool Menu::esValido(Partido reg)
 {
     ArchivoClubes archiclu;
+    ArchivoPartidos archipartido;
     int posL = archiclu.buscarXId(reg.getIdLocal());
     int posV = archiclu.buscarXId(reg.getIdVisitante());
 
-    if(reg.getIdLocal()==reg.getIdVisitante())
+    if(reg.getIdLocal() ==  reg.getIdVisitante())
     {
         system("cls");
         cout<< "ERROR, NO PUEDEN TENER EL MISMO ID EL EQUIPO LOCAL Y EL VISITANTE"<<endl;
         system("pause");
         return false;
     }
+
+    if(reg.getFecha() <= 0)
+    {
+        system("cls");
+        cout<< "ERROR, NUMERO DE FECHA INVALIDO"<<endl;
+        system("pause");
+        return false;
+    }
+
+
+
     if(posL == -1)
     {
         system("cls");
@@ -962,6 +1008,33 @@ bool Menu::esValido(Partido reg)
         system("pause");
         return false;
     }
+
+     int cantP = archipartido.contarRegistros();
+    Partido regArchiPartido;
+
+    for(int i = 0; i < cantP; i++)
+    {
+        regArchiPartido = archipartido.leerRegistro(i);
+
+        if(regArchiPartido.getIdPartido()==reg.getIdPartido())continue;
+
+        if(regArchiPartido.getFecha() == reg.getFecha() && regArchiPartido.getEstado() != EstadoPartido::BAJA){
+
+        if(reg.getIdLocal() == regArchiPartido.getIdLocal() ||
+           reg.getIdLocal() == regArchiPartido.getIdVisitante() ||
+           reg.getIdVisitante() == regArchiPartido.getIdLocal() ||
+           reg.getIdVisitante() == regArchiPartido.getIdVisitante())
+        {
+        system("cls");
+        cout<< "EL VISITANTE O EL LOCAL YA JUEGAN PARTIDO ESA FECHA"<<endl;
+        system("pause");
+        return false;
+        }
+        }
+
+    }
+
+
     Club vis, loc;
 
     loc = archiclu.leerRegistro(posL);
@@ -982,6 +1055,8 @@ bool Menu::esValido(Partido reg)
         return false;
     }
 
+
+
     return true;
 }
 
@@ -1001,6 +1076,12 @@ void Menu::menuPartidos()
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
         cin>>opc;
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+            opc = -1;
+        }
 
         switch(opc)
         {
@@ -1224,10 +1305,7 @@ void Menu::menuPartidos()
             cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
             system("pause");
             break;
-
         }
-
-
     }
     while(opc!=0);
 }
@@ -1243,6 +1321,7 @@ bool Menu::cargarGoles(int idpartido, int idequipo, int cantGoles)
         cout<<"GOL #"<<i+1<<" DE "<<cantGoles<<": "<<endl;
 
         bool valido;
+        char seguir;
 
         do
         {
@@ -1254,7 +1333,14 @@ bool Menu::cargarGoles(int idpartido, int idequipo, int cantGoles)
             {
                 cout<< "EL GOL INGRESADO YA ESTABA CARGADO"<<endl;
                 system("pause");
+                cout<< "DESEA SEGUIR CARGANDO? (Si: s, No: n)"<<endl;
+                cin>>seguir;
+                if(seguir == 's' || seguir == 'S')
+                {
                 valido = false;
+                continue;
+                }else{return false;}
+
             }
 
             int posJugador = jugarchi.buscarPorId(reg.getIdJugador());
@@ -1263,8 +1349,13 @@ bool Menu::cargarGoles(int idpartido, int idequipo, int cantGoles)
             {
                 cout<< "EL JUGADOR CON ESE ID NO EXISTE"<<endl;
                 system("pause");
+                cout<< "DESEA SEGUIR CARGANDO? (Si: s, No: n)"<<endl;
+                cin>>seguir;
+                if(seguir == 's' || seguir == 'S')
+                {
                 valido = false;
                 continue;
+                }else{return false;}
             }
 
             Jugador regjugador = jugarchi.leerRegistro(posJugador);
@@ -1272,7 +1363,13 @@ bool Menu::cargarGoles(int idpartido, int idequipo, int cantGoles)
             {
                 cout<< "EL JUGADOR INGRESADO NO PERTENECE AL CLUB."<<endl;
                 system("pause");
+                cout<< "DESEA SEGUIR CARGANDO? (Si: s, No: n)"<<endl;
+                cin>>seguir;
+                if(seguir == 's' || seguir == 'S')
+                {
                 valido = false;
+                continue;
+                }else{return false;}
             }
         }
         while(!valido);
@@ -1311,6 +1408,12 @@ void Menu::menuGoles()
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
         cin>>opc;
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+            opc = -1;
+        }
 
         switch(opc)
         {
@@ -1373,7 +1476,7 @@ void Menu::menuGoles()
                 else
                 {
                     system("cls");
-                    cout<< "ERROR AL CARGAR GOLES FALTANTES DEL EQUIPO LOCAL."<<endl;
+                    cout<< "QUEDARON GOLES SIN CARGAR DEL EQUIPO LOCAL."<<endl;
                     system("pause");
                 }
             }
@@ -1402,7 +1505,7 @@ void Menu::menuGoles()
                 else
                 {
                     system("cls");
-                    cout<< "ERROR AL CARGAR GOLES FALTANTES DEL EQUIPO VISITANTE."<<endl;
+                    cout<< "QUEDARON GOLES SIN CARGAR DEL EQUIPO VISITANTE."<<endl;
                     system("pause");
                 }
             }
@@ -1411,7 +1514,6 @@ void Menu::menuGoles()
                 system("cls");
                 cout<< "NO HAY GOLES DEL VISITANTE PARA CARGAR."<<endl;
                 system("pause");
-                break;
             }
             break;
         }
@@ -1609,10 +1711,21 @@ void Menu::menuReportes()
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
         cin>>opc;
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+            opc = -1;
+        }
 
         switch(opc)
         {
 
+
+
+
+    case 0:
+        return;
         default:
             system("cls");
             cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";

@@ -38,6 +38,11 @@ void Club::cargar(bool mod)
     cout<<"Nombre del Club: "<<endl;
     cin.ignore();
     cin.getline(_nombre,50);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
 
     cout<<"ID: "<<endl;
     cin>>_idClub;
@@ -45,9 +50,19 @@ void Club::cargar(bool mod)
 
     cout<<"Presidente: "<<endl;
     cin.getline(_presidente,40);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
 
     cout<<"Director tecnico actual"<<endl;
     cin.getline(_dt,40);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
     cout<<"Cantidad de titulos: "<<endl;
     cin>>_cantTitulos;
     }else{
@@ -55,12 +70,27 @@ void Club::cargar(bool mod)
     cin.ignore();
     cout<<"Nombre del Club: "<<endl;
     cin.getline(_nombre,50);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
 
     cout<<"Presidente: "<<endl;
     cin.getline(_presidente,40);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
 
     cout<<"Director tecnico actual"<<endl;
     cin.getline(_dt,40);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
 
     cout<<"Cantidad de titulos: "<<endl;
     cin>>_cantTitulos;

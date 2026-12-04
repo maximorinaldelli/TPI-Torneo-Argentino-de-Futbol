@@ -47,9 +47,19 @@ void Jugador::cargar(bool mod)
 
         cout << "Nombre: " << endl;
         cin.getline(_nombre, 30);
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+        }
 
         cout << "Apellido: " << endl;
         cin.getline(_apellido, 30);
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+        }
 
         cout << "ID del Club: " << endl;
         cin >> _idClub;
@@ -60,6 +70,11 @@ void Jugador::cargar(bool mod)
         cin.ignore();
         cout<< "Posicion: "<<endl;
         cin.getline(_posicion,30);
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+        }
 
         cout <<"Fecha de Nacimiento: " <<endl;
         _fechaNacimiento.cargar();
@@ -70,9 +85,19 @@ void Jugador::cargar(bool mod)
 
         cout << "Nombre: " << endl;
         cin.getline(_nombre, 30);
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+        }
 
         cout << "Apellido: " << endl;
         cin.getline(_apellido, 30);
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+        }
 
         cout << "Dorsal: " << endl;
         cin >> _dorsal;
@@ -80,6 +105,11 @@ void Jugador::cargar(bool mod)
         cin.ignore();
         cout<< "Posicion: "<<endl;
         cin.getline(_posicion,30);
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+        }
         cout <<"Fecha de Nacimiento: "<<endl;
         _fechaNacimiento.cargar();
     }

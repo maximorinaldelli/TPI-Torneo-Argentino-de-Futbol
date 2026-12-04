@@ -35,12 +35,24 @@ void Partido::cargar(bool mod)
         cout<< " ID del Equipo Visitante: "<<endl;
         cin>> _idVisitante;
         cargarEstado();
+
         if(_estado == EstadoPartido::JUGADO)
         {
+
+        bool valido = false;
+
+            do{
         cout<< "Cantidad de Goles del Equipo Local: " <<endl;
         cin>>_cantGolesLocal;
         cout<< "Cantidad de Goles del Equipo Visitante: " <<endl;
         cin>>_cantGolesVisitante;
+        if(_cantGolesLocal >= 0 && _cantGolesVisitante >= 0)
+        {
+            valido = true;
+        }else{
+        cout<< "Ingrese una cantidad valida de goles. " <<endl;
+        }
+        }while(valido == false);
         }else
         {
             _cantGolesLocal =0;
@@ -61,10 +73,19 @@ void Partido::cargar(bool mod)
         cargarEstado();
         if(_estado == EstadoPartido::JUGADO)
         {
+            bool valido = false;
+        do{
         cout<< "Cantidad de Goles del Equipo Local: " <<endl;
         cin>>_cantGolesLocal;
         cout<< "Cantidad de Goles del Equipo Visitante: " <<endl;
         cin>>_cantGolesVisitante;
+        if(_cantGolesLocal >= 0 && _cantGolesVisitante >= 0)
+        {
+            valido = true;
+        }else{
+        cout<< "Ingrese una cantidad valida de goles. " <<endl;
+        }
+        }while(valido == false);
         }else
         {
             _cantGolesLocal =0;

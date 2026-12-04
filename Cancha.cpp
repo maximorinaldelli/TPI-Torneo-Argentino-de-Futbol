@@ -31,8 +31,18 @@ void Cancha::cargar(bool mod)
 
     cout<< "Direccion: " <<endl;
     cin.getline(_direccion,40);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
     cout<< "Nombre: "<<endl;
     cin.getline(_nombre,50);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
     cout<< "********************************************"<<endl;
 
     }else{
@@ -46,8 +56,18 @@ void Cancha::cargar(bool mod)
 
     cout<< "Direccion: " <<endl;
     cin.getline(_direccion,40);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
     cout<< "Nombre: "<<endl;
     cin.getline(_nombre,50);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
 
     cout<< "********************************************"<<endl;
     }

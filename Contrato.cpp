@@ -43,6 +43,11 @@ void Contrato::cargar(bool mod)
     cin.ignore();
     cout<< "Objetivos: "<<endl;
     cin.getline(_objetivos,100);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
     cout<< "********************************************"<<endl;
     }else{
     cout<< "********************************************"<<endl;
@@ -58,6 +63,11 @@ void Contrato::cargar(bool mod)
     cin.ignore();
     cout<< "Objetivos: "<<endl;
     cin.getline(_objetivos,100);
+    if(cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000,'\n');
+    }
     cout<< "********************************************"<<endl;
     }
 
