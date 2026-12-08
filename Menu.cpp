@@ -1724,11 +1724,12 @@ void Menu::menuReportes()
     {
         system("cls");
         cout<<"------------------- MENU REPORTES -------------------"<<endl;
-        cout<<"1."<<endl;
-        cout<<"2."<<endl;
-        cout<<"3."<<endl;
-        cout<<"4."<<endl;
-        cout<<"5."<<endl;
+        cout<<"1.Maximo goleador"<<endl;
+        cout<<"2.Club con mas goles"<<endl;
+        cout<<"3.Club con mas puntos"<<endl;
+        cout<<"4.Jugador con mas goles por promedio"<<endl;
+        cout<<"5.Partidos jugados por club"<<endl;
+        cout<<"6.Cancha con mas partidos"<<endl;
         cout<<"0.VOLVER"<<endl;
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
@@ -1740,9 +1741,163 @@ void Menu::menuReportes()
             opc = -1;
         }
 
-        switch(opc)
+    switch(opc)
         {
+        case 1:
+            {
 
+    ArchivoGoles archGol;
+    ArchivoJugadores archJug;
+
+    int cantGoles = archGol.contarRegistros();
+
+    if(cantGoles == 0)
+    {
+        cout << "NO HAY GOLES CARGADOS" << endl;
+        system("pause");
+        break;
+    }
+
+    int idsJugadores[1000];
+    int golesJugador[1000];
+
+    int cantidadJugadores = 0;
+
+    for(int i=0; i<cantGoles; i++)
+    {
+        Gol reg = archGol.leerRegistro(i);
+
+        if(!reg.getEstado()) continue;
+
+        int id = reg.getIdJugador();
+
+        bool encontrado = false;
+
+        for(int j=0; j<cantidadJugadores; j++)
+        {
+            if(idsJugadores[j] == id)
+            {
+                golesJugador[j]++;
+                encontrado = true;
+                break;
+            }
+        }
+
+        if(!encontrado)
+        {
+            idsJugadores[cantidadJugadores] = id;
+            golesJugador[cantidadJugadores] = 1;
+            cantidadJugadores++;
+        }
+    }
+
+    int posMax = 0;
+
+    for(int i=1; i<cantidadJugadores; i++)
+    {
+        if(golesJugador[i] > golesJugador[posMax])
+        {
+            posMax = i;
+        }
+    }
+
+    int idMaximo = idsJugadores[posMax];
+    int cantidadMaxima = golesJugador[posMax];
+
+    int posJugador = archJug.buscarPorId(idMaximo);
+
+    if(posJugador != -1)
+    {
+        Jugador jug = archJug.leerRegistro(posJugador);
+
+        cout << "MAXIMO GOLEADOR" << endl;
+        cout << "---------------" << endl;
+
+        jug.mostrar();
+
+        cout << "GOLES: " << cantidadMaxima << endl;
+    }
+
+    system("pause");
+    break;
+}
+
+    case 2:{
+     ArchivoGoles archGol;
+    ArchivoClubes archClub;
+
+    int cantGoles = archGol.contarRegistros();
+
+    if(cantGoles == 0)
+    {
+        cout << "NO HAY GOLES CARGADOS" << endl;
+        system("pause");
+        break;
+    }
+
+    int idsClubes[100];
+    int golesClub[100];
+
+    int cantidadClubes = 0;
+
+    for(int i = 0; i < cantGoles; i++)
+    {
+        Gol reg = archGol.leerRegistro(i);
+
+        if(!reg.getEstado()) continue;
+
+        int idClub = reg.getIdClub();
+
+        bool encontrado = false;
+
+        for(int j = 0; j < cantidadClubes; j++)
+        {
+            if(idsClubes[j] == idClub)
+            {
+                golesClub[j]++;
+                encontrado = true;
+                break;
+            }
+        }
+
+        if(!encontrado)
+        {
+            idsClubes[cantidadClubes] = idClub;
+            golesClub[cantidadClubes] = 1;
+            cantidadClubes++;
+        }
+    }
+
+    int posMax = 0;
+
+    for(int i = 1; i < cantidadClubes; i++)
+    {
+        if(golesClub[i] > golesClub[posMax])
+        {
+            posMax = i;
+        }
+    }
+
+    int idClubMax = idsClubes[posMax];
+    int cantidadMaxima = golesClub[posMax];
+
+    int posClub = archClub.buscarXId(idClubMax);
+
+    if(posClub != -1)
+    {
+        Club club = archClub.leerRegistro(posClub);
+
+        cout << "CLUB CON MAS GOLES" << endl;
+        cout << "-------------------" << endl;
+
+        club.mostrar();
+
+        cout << "GOLES CONVERTIDOS: " << cantidadMaxima << endl;
+    }
+
+    system("pause");
+    break;
+    }
     case 0:
         return;
         default:
