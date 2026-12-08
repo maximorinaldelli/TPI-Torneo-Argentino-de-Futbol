@@ -4,6 +4,16 @@
 #include "ArchivoPartidosh.h"
 #include "Posicion.h"
 
+enum class Clasificaciones
+{
+    CAMPEON,
+    LIBERTADORES,
+    SUDAMERICANA,
+    NULA,
+    DESCENSO
+
+};
+
 class TablaPosiciones
 {
 private:
@@ -20,10 +30,14 @@ public:
     ~TablaPosiciones();
 
     int buscarPos(int id);
+
     bool vaAntes(Posicion a, Posicion b);
+
     void calcularTabla();
     void ordenarTabla();
     void mostrarTabla();
+
+    Clasificaciones clasificaciones(int i);
 };
 
 

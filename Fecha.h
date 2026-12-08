@@ -22,4 +22,6 @@ public:
     int getMes() const;
     int getAnio() const;
 
+    bool operator>(Fecha otra);
+
 };

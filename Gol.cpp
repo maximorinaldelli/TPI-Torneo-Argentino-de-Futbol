@@ -47,8 +47,19 @@ void Gol::cargar(bool mod)
     cin>>_idClub;
     cout<< "INGRESE EL ID DEL JUGADOR: "<<endl;
     cin>>_idJugador;
+
+    do{
     cout<< "INGRESE EL MINUTO DEL GOL: "<<endl;
     cin>>_minuto;
+
+    if(_minuto < 1 || _minuto > 125)
+    {
+        system("cls");
+        cout<< "INGRESE UN MINUTO VALIDO"<<endl;
+        system("pause");
+    }
+    }while(_minuto<1 || _minuto > 125);
+
     cargarTipo();
     _estado = true;
 
@@ -56,12 +67,24 @@ void Gol::cargar(bool mod)
     cout<< "***********************************************"<<endl;
     cout<< "INGRESE EL ID DEL JUGADOR: "<<endl;
     cin>>_idJugador;
+
+    do{
     cout<< "INGRESE EL MINUTO DEL GOL: "<<endl;
     cin>>_minuto;
+
+    if(_minuto < 1 || _minuto > 125)
+    {
+        system("cls");
+        cout<< "INGRESE UN MINUTO VALIDO"<<endl;
+        system("pause");
+    }
+    }while(_minuto<1 || _minuto > 125);
+
     cargarTipo();
     _estado = true;
     }
-}
+    }
+
 void Gol::mostrar()
 {
     cout<< "***********************************************"<<endl;

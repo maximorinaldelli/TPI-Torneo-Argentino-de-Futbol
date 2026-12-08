@@ -8,6 +8,7 @@
 #include "Club.h"
 #include "Partido.h"
 
+
 using namespace std;
 
 TablaPosiciones::TablaPosiciones()
@@ -162,6 +163,7 @@ void TablaPosiciones::mostrarTabla()
         << setw(5) <<"GC"
         << setw(5) <<"DG"
         << setw(5) <<"PTS"
+        <<left << setw(15) <<" ZONA"
         <<endl;
 
     for(int i=0; i<_cant; i++)
@@ -174,7 +176,44 @@ void TablaPosiciones::mostrarTabla()
         cout<<right<<setw(5)<<i+1 << " | "
             <<left<<setw(15)<<nom;
         _vec[i].mostrar();
+        switch(clasificaciones(i))
+        {
+    case Clasificaciones::CAMPEON:
+        cout<<left<<setw(15) <<" CAMPEON";
+        break;
+
+    case Clasificaciones::LIBERTADORES:
+        cout<<left<<setw(15)<<" LIBERTADORES";
+        break;
+
+    case Clasificaciones::SUDAMERICANA:
+        cout<<left<<setw(15)<<" SUDAMERICANA";
+        break;
+
+    case Clasificaciones::DESCENSO:
+        cout<<left<<setw(15)<<" DESCENSO";
+        break;
+
+    case Clasificaciones::NULA:
+        cout<<left<<setw(15)<<" -";
+        break;
+        }
         cout<<endl;
     }
 }
 
+Clasificaciones TablaPosiciones::clasificaciones(int i)
+{
+
+
+    const int cuposLibertadores = 3;
+    const int cuposSudamericana = 6;
+    const int cuposDescenso = 2;
+
+    if(i >= _cant - cuposDescenso) return Clasificaciones::DESCENSO;
+    if(i ==0) return Clasificaciones::CAMPEON;
+    if(i < cuposLibertadores) return Clasificaciones::LIBERTADORES;
+    if(i < (cuposSudamericana + cuposLibertadores)) return Clasificaciones::SUDAMERICANA;
+    return Clasificaciones::NULA;
+
+}

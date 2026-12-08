@@ -10,12 +10,12 @@
 
 1795055544 c:\dev\proyecto final\proyectofinal\club.h
 
-1795962163 source:c:\dev\proyecto final\proyectofinal\fecha.cpp
+1796654840 source:c:\dev\proyecto final\proyectofinal\fecha.cpp
 	<iostream>
 	<cstdlib>
 	"Fecha.h"
 
-1795958906 c:\dev\proyecto final\proyectofinal\fecha.h
+1796654840 c:\dev\proyecto final\proyectofinal\fecha.h
 
 1796397807 source:c:\dev\proyecto final\proyectofinal\jugador.cpp
 	<iostream>
@@ -25,7 +25,7 @@
 1795044200 c:\dev\proyecto final\proyectofinal\jugador.h
 	"Fecha.h"
 
-1796397807 source:c:\dev\proyecto final\proyectofinal\contrato.cpp
+1796656182 source:c:\dev\proyecto final\proyectofinal\contrato.cpp
 	<iostream>
 	<cstring>
 	"Contrato.h"
@@ -34,13 +34,13 @@
 1796052812 c:\dev\proyecto final\proyectofinal\contrato.h
 	"Fecha.h"
 
-1796157392 source:c:\dev\proyecto final\proyectofinal\gol.cpp
+1796656111 source:c:\dev\proyecto final\proyectofinal\gol.cpp
 	<iostream>
 	<cstring>
 	"Gol.h"
 	"Partido.h"
 
-1796086449 c:\dev\proyecto final\proyectofinal\gol.h
+1796655926 c:\dev\proyecto final\proyectofinal\gol.h
 	<iostream>
 
 1796322824 source:c:\dev\proyecto final\proyectofinal\partido.cpp
@@ -90,7 +90,7 @@
 	<cstring>
 	"Club.h"
 
-1796320745 source:c:\dev\proyecto final\proyectofinal\menu.cpp
+1796680858 source:c:\dev\proyecto final\proyectofinal\menu.cpp
 	<iostream>
 	<cstring>
 	"Menu.h"
@@ -155,7 +155,7 @@
 	<iostream>
 	<cstring>
 
-1795990512 source:c:\dev\proyecto final\proyectofinal\tablaposiciones.cpp
+1796686088 source:c:\dev\proyecto final\proyectofinal\tablaposiciones.cpp
 	<cstring>
 	<iostream>
 	<iomanip>
@@ -165,7 +165,7 @@
 	"Club.h"
 	"Partido.h"
 
-1795805539 c:\dev\proyecto final\proyectofinal\tablaposiciones.h
+1796685121 c:\dev\proyecto final\proyectofinal\tablaposiciones.h
 	<iostream>
 	"ArchivoClubes.h"
 	"ArchivoPartidosh.h"

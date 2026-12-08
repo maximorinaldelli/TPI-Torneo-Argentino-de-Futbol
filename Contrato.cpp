@@ -34,10 +34,22 @@ void Contrato::cargar(bool mod)
     cout<< "Monto de la Transferencia: $";
     cin>>_montoTransferencia;
     cout<<endl;
+
+    do{
     cout<< "Fecha de inicio: " <<endl;
     _fechaInicio.cargar();
     cout<< "Fecha de fin: "<<endl;
     _fechaFin.cargar();
+
+    if(_fechaInicio > _fechaFin)
+    {
+        system("cls");
+        cout<< "LA FECHA DE INICIO NO PUEDE SER DESPUES DE LA FECHA DE FIN"<<endl;
+        system("pause");
+    }
+
+    } while(_fechaInicio > _fechaFin);
+
     cout<< "Salario mensual: "<<endl;
     cin>>_salarioMensual;
     cin.ignore();
@@ -54,10 +66,20 @@ void Contrato::cargar(bool mod)
     cout<< "Monto de la Transferencia: $";
     cin>>_montoTransferencia;
     cout<<endl;
+    do{
     cout<< "Fecha de inicio: " <<endl;
     _fechaInicio.cargar();
     cout<< "Fecha de fin: "<<endl;
     _fechaFin.cargar();
+
+    if(_fechaInicio > _fechaFin)
+    {
+        system("cls");
+        cout<< "LA FECHA DE INICIO NO PUEDE SER DESPUES DE LA FECHA DE FIN"<<endl;
+        system("pause");
+    }
+
+    } while(_fechaInicio > _fechaFin);
     cout<< "Salario mensual: "<<endl;
     cin>>_salarioMensual;
     cin.ignore();

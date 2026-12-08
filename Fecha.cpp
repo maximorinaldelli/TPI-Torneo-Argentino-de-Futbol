@@ -108,6 +108,13 @@ int Fecha::getAnio() const
     return _anio;
 }
 
+bool Fecha::operator>(Fecha otra)
+{
+    if(_anio != otra.getAnio())return _anio > otra.getAnio();
+    if(_mes != otra.getMes())return _mes > otra.getMes();
+    if(_dia != otra.getDia())return _dia > otra.getDia();
+    return false;
+}
 
 
 

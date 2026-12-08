@@ -262,17 +262,39 @@ void Menu::menuJugadores()
         }
         case 5:
         {
-
+            system("cls");
             ArchivoJugadores archireg;
+            ArchivoContratos archicon;
+            Jugador jug;
 
             cout<<"INGRESE EL ID A DAR DE BAJA"<<endl;
             int id;
             cin>>id;
+
+            int posjug = archireg.buscarPorId(id);
+
+            if(posjug == -1)
+            {
+                system("cls");
+                cout<< "NO SE ENCONTRO JUGADOR CON ESE ID"<<endl;
+                system("pause");
+                break;
+            }
+
+            jug = archireg.leerRegistro(posjug);
+
             if( archireg.bajaLogica(id))
             {
                 system("cls");
                 cout<< "DADO DE BAJA CORRECTAMENTE"<<endl;
                 system("pause");
+            bool res = archicon.bajaLogica(jug.getIdContrato());
+                if(!res)
+                {
+                system("cls");
+                cout<< "NO SE PUDO DAR DE BAJA EL CONTRATO O NO EXISTE"<<endl;
+                system("pause");
+                }
             }
             else
             {
@@ -1721,9 +1743,6 @@ void Menu::menuReportes()
         switch(opc)
         {
 
-
-
-
     case 0:
         return;
         default:
@@ -1731,13 +1750,7 @@ void Menu::menuReportes()
             cout<<"OPCION INVALIDA, INTENTE NUEVAMENTE. \n";
             system("pause");
             break;
-
-
         }
-
-
-
-
     }
     while(opc!=0);
 }
