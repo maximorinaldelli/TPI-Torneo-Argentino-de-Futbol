@@ -1724,12 +1724,14 @@ void Menu::menuReportes()
     {
         system("cls");
         cout<<"------------------- MENU REPORTES -------------------"<<endl;
-        cout<<"1.Maximo goleador"<<endl;
-        cout<<"2.Club con mas goles"<<endl;
-        cout<<"3.Club con mas puntos"<<endl;
-        cout<<"4.Jugador con mas goles por promedio"<<endl;
-        cout<<"5.Partidos jugados por club"<<endl;
-        cout<<"6.Cancha con mas partidos"<<endl;
+        cout<<"1.MAXIMO GOLEADOR"<<endl;
+        cout<<"2.CLUB CON MAS GOLES"<<endl;
+        cout<<"3.PARTIDOS DE UN CLUB"<<endl;
+        cout<<"4.CONTRATO MAS CARO POR SALARIO Y TRANSFERENCIA"<<endl;
+        cout<<"5.JUGADORES POR POSICION"<<endl;
+        cout<<"6.TOP GOLEADORES"<<endl;
+        cout<<"7.CLUBES POR NOMBRE"<<endl;
+        cout<<"8.JUGADORES POR EDAD"<<endl;
         cout<<"0.VOLVER"<<endl;
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
@@ -1746,6 +1748,7 @@ void Menu::menuReportes()
         case 1:
             {
 
+            system("cls");
     ArchivoGoles archGol;
     ArchivoJugadores archJug;
 
@@ -1826,6 +1829,7 @@ void Menu::menuReportes()
      ArchivoGoles archGol;
     ArchivoClubes archClub;
 
+    system("cls");
     int cantGoles = archGol.contarRegistros();
 
     if(cantGoles == 0)
@@ -1898,6 +1902,119 @@ void Menu::menuReportes()
     system("pause");
     break;
     }
+
+    case 3:
+        {
+            system("cls");
+            ArchivoClubes archiclu;
+
+            int id;
+
+            cout<< "INGRESE EL ID DEL CLUB"<<endl;
+            cin>>id;
+
+            int posClub = archiclu.buscarXId(id);
+
+            if(posClub == -1)
+            {
+                system("cls");
+                cout<< "NO SE ENCONTRO CLUB CON ESE ID"<<endl;
+                system("pause");
+                break;
+            }
+
+
+            ArchivoPartidos archipart;
+            Partido regPart;
+            Club regClub;
+            regClub = archiclu.leerRegistro(posClub);
+
+            int cantP = archipart.contarRegistros();
+            int contPxC =0;
+
+            cout<< "PARTIDOS DE "<<regClub.getNombre()<<": "<<endl;
+
+            for(int i = 0; i < cantP; i++)
+            {
+                regPart = archipart.leerRegistro(i);
+
+                if(regPart.getIdLocal() == id || regPart.getIdVisitante() == id)
+                {
+                    if(regPart.getEstado() != EstadoPartido::BAJA)
+                    {
+                        regPart.mostrar();
+                        cout<<endl;
+                        contPxC++;
+                    }
+                }
+            }
+
+            if(contPxC == 0)
+            {
+                cout<< "NO HAY PARTIDOS CARGADOS PARA "<<regClub.getNombre()<<endl;
+            }
+            system("pause");
+
+            break;
+        }
+
+    case 4:
+        {
+        system("cls");
+        ArchivoContratos archiCon;
+        Contrato regCon;
+
+
+        int cantCon = archiCon.contarRegistros();
+
+        if(cantCon == 0)
+        {
+            cout<< "NO HAY CONTRATOS CARGADOS EN EL SISTEMA"<<endl;
+            system("pause");
+            break;
+        }
+
+        bool hayActivo = false;
+
+        Contrato maxCon;
+        Contrato maxTran;
+
+        for(int i = 0; i < cantCon; i++)
+        {
+            regCon = archiCon.leerRegistro(i);
+            if(regCon.getSalarioMensual() > maxCon.getSalarioMensual() && regCon.getEstado())
+            {
+                maxCon = regCon;
+                hayActivo = true;
+            }
+            if(regCon.getMontoTransferencia() > maxTran.getMontoTransferencia() && regCon.getEstado())
+            {
+                maxTran = regCon;
+                hayActivo = true;
+            }
+        }
+
+        system("cls");
+        if(!hayActivo)
+        {
+            cout<< "NO HAY CONTRATOS ACTIVOS CARGADOS EN EL SISTEMA"<<endl;
+            system("pause");
+            break;
+        }
+
+
+        cout<< "EL CONTRATO CON EL SALARIO MENSUAL MAS CARO ES: "<<endl;
+        maxCon.mostrar();
+        cout<<endl;
+        cout<< "EL CONTRATO CON LA TRANSFERENCIA MAS CARA ES: "<<endl;
+        maxTran.mostrar();
+
+        system("pause");
+
+        break;
+        }
+
+
     case 0:
         return;
         default:
