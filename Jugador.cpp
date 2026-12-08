@@ -4,7 +4,7 @@
 #include "Jugador.h"
 using namespace std;
 
-Jugador::Jugador(int idj,int idc,int idcon,int dors,const char* nom,const char* apellido,const char* pos,bool est)
+Jugador::Jugador(int idj,int idc,int idcon,int dors,const char* nom,const char* apellido,PosicionJuego pos,bool est)
 {
     _idClub = idc;
     _idContrato = idcon;
@@ -12,8 +12,52 @@ Jugador::Jugador(int idj,int idc,int idcon,int dors,const char* nom,const char* 
     _dorsal = dors;
     strcpy(_nombre,nom);
     strcpy(_apellido,apellido);
-    strcpy(_posicion,pos);
+    _posicionJug = pos;
     _estado = est;
+}
+void Jugador::cargarPosicion()
+{
+    int opc;
+
+    do{
+    cout<< "Ingrese la posicion: \n";
+    cout<< "1) Arquero. \n";
+    cout<< "2) Defensor. \n";
+    cout<< "3) Mediocampista. \n";
+    cout<< "4) Delantero. \n";
+    cin>> opc;
+
+    switch(opc)
+    {
+    case 1:
+        setPosicion(PosicionJuego::ARQUERO);
+        break;
+    case 2:
+        setPosicion(PosicionJuego::DEFENSOR);
+        break;
+    case 3:
+        setPosicion(PosicionJuego::MEDIOCAMPISTA);
+        break;
+    case 4:
+        setPosicion(PosicionJuego::DELANTERO);
+        break;
+    default:
+        cout<< "Opcion invalida"<<endl;
+        break;
+    }
+    }while(opc < 1 || opc > 4);
+}
+
+void Jugador::mostrarPosicion()
+{
+    cout<<"Posicion: ";
+    switch(_posicionJug)
+    {
+    case PosicionJuego::ARQUERO: cout<<"Arquero"<<endl; break;
+    case PosicionJuego::DEFENSOR: cout<< "Defensor"<<endl; break;
+    case PosicionJuego::MEDIOCAMPISTA: cout<< "Mediocampista"<<endl; break;
+    case PosicionJuego::DELANTERO: cout<< "Delantero"<<endl; break;
+    }
 }
 
 void Jugador::mostrar()
@@ -24,7 +68,7 @@ void Jugador::mostrar()
     cout <<"ID Jugador: "<<_idJugador  <<endl;
     cout <<"ID del Club: "<<_idClub  <<endl;
     cout <<"Dorsal: "<<_dorsal  <<endl;
-    cout <<"Posicion: "<<_posicion  <<endl;
+    mostrarPosicion();
     cout <<"Fecha de Nacimiento: " <<endl;
     _fechaNacimiento.mostrar();
     cout<<endl;
@@ -67,14 +111,8 @@ void Jugador::cargar(bool mod)
         cout << "Dorsal: " << endl;
         cin >> _dorsal;
 
-        cin.ignore();
         cout<< "Posicion: "<<endl;
-        cin.getline(_posicion,30);
-        if(cin.fail())
-        {
-            cin.clear();
-            cin.ignore(1000,'\n');
-        }
+        cargarPosicion();
 
         cout <<"Fecha de Nacimiento: " <<endl;
         _fechaNacimiento.cargar();
@@ -103,13 +141,10 @@ void Jugador::cargar(bool mod)
         cin >> _dorsal;
 
         cin.ignore();
+
         cout<< "Posicion: "<<endl;
-        cin.getline(_posicion,30);
-        if(cin.fail())
-        {
-            cin.clear();
-            cin.ignore(1000,'\n');
-        }
+        cargarPosicion();
+
         cout <<"Fecha de Nacimiento: "<<endl;
         _fechaNacimiento.cargar();
     }
@@ -147,9 +182,9 @@ void Jugador::setApellido(const char* ape)
 {
     strcpy(_apellido,ape);
 }
-void Jugador::setPosicion(const char* pos)
+void Jugador::setPosicion(PosicionJuego pos)
 {
-    strcpy(_posicion,pos);
+    _posicionJug = pos;
 }
 
 void Jugador::setEstado(bool est)
@@ -186,9 +221,9 @@ const char* Jugador::getApellido()
 {
     return _apellido;
 }
-const char* Jugador::getPosicion()
+PosicionJuego Jugador::getPosicion()
 {
-    return _posicion;
+    return _posicionJug;
 }
 
 bool  Jugador::getEstado()

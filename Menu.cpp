@@ -2014,6 +2014,44 @@ void Menu::menuReportes()
         break;
         }
 
+    case 5:{
+
+        system("cls");
+
+        ArchivoJugadores archiJug;
+
+        cout<< "INGRESE LA POSICION DE JUEGO" <<endl;
+        Jugador aux;
+        aux.cargarPosicion();
+
+        int cantJug = archiJug.contarRegistros();
+        int cont=0;
+
+        Jugador regJug;
+
+        system("cls");
+        cout<< "JUGADORES EN ESA POSICION: " <<endl;
+
+        for(int i = 0; i < cantJug; i++)
+        {
+            regJug = archiJug.leerRegistro(i);
+
+            if(regJug.getPosicion() == aux.getPosicion() && regJug.getEstado())
+            {
+                regJug.mostrar();
+                cont++;
+            }
+        }
+
+        if(cont == 0)
+        {
+        system("cls");
+        cout<< "NO HAY JUGADORES EN ESA POSICION " <<endl;
+        }
+        system("pause");
+        break;}
+
+
 
     case 0:
         return;

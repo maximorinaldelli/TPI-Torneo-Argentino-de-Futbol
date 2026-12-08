@@ -17,5 +17,4 @@ public:
     int buscarPorId(int id);
     int contarRegistros();
     bool bajaLogica(int id);
-
 };
