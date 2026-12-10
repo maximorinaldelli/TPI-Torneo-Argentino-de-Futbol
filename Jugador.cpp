@@ -50,7 +50,6 @@ void Jugador::cargarPosicion()
 
 void Jugador::mostrarPosicion()
 {
-    cout<<"Posicion: ";
     switch(_posicionJug)
     {
     case PosicionJuego::ARQUERO: cout<<"Arquero"<<endl; break;
@@ -68,7 +67,9 @@ void Jugador::mostrar()
     cout <<"ID Jugador: "<<_idJugador  <<endl;
     cout <<"ID del Club: "<<_idClub  <<endl;
     cout <<"Dorsal: "<<_dorsal  <<endl;
+    cout <<"Posicion: ";
     mostrarPosicion();
+    cout<<endl;
     cout <<"Fecha de Nacimiento: " <<endl;
     _fechaNacimiento.mostrar();
     cout<<endl;

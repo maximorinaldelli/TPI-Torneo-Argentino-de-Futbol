@@ -17,7 +17,7 @@
 
 1796654840 c:\dev\proyecto final\proyectofinal\fecha.h
 
-1796755870 source:c:\dev\proyecto final\proyectofinal\jugador.cpp
+1796758310 source:c:\dev\proyecto final\proyectofinal\jugador.cpp
 	<iostream>
 	<cstring>
 	"Jugador.h"
@@ -90,7 +90,7 @@
 	<cstring>
 	"Club.h"
 
-1796743238 source:c:\dev\proyecto final\proyectofinal\menu.cpp
+1796933330 source:c:\dev\proyecto final\proyectofinal\menu.cpp
 	<iostream>
 	<cstring>
 	"Menu.h"

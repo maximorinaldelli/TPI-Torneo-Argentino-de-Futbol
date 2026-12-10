@@ -329,9 +329,10 @@ void Menu::menuClubes()
         cout<<"------------------- MENU CLUBES -------------------"<<endl;
         cout<<"1.CARGAR CLUB"<<endl;
         cout<<"2.MOSTRAR CLUBES"<<endl;
-        cout<<"3.BUSCAR CLUB"<<endl;
-        cout<<"4.MODIFICAR CLUB"<<endl;
-        cout<<"5.DAR DE BAJA CLUB"<<endl;
+        cout<<"3.BUSCAR CLUB POR ID"<<endl;
+        cout<<"4.BUSCAR CLUB POR NOMBRE"<<endl;
+        cout<<"5.MODIFICAR CLUB"<<endl;
+        cout<<"6.DAR DE BAJA CLUB"<<endl;
         cout<<"0.VOLVER"<<endl;
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
@@ -419,11 +420,50 @@ void Menu::menuClubes()
                 system("pause");
             }
             break;
-
-
         }
 
         case 4:
+            {
+
+        system("cls");
+
+        cin.ignore();
+
+        char nom[50];
+        cout<< "INGRESE EL NOMBRE DEL CLUB: ";
+        cin.getline(nom,50);
+
+        ArchivoClubes archiclu;
+        Club regclu;
+
+        int cantclu = archiclu.contarRegistro();
+        bool encontrado = false;
+
+        for(int i = 0; i < cantclu; i++)
+        {
+            regclu = archiclu.leerRegistro(i);
+
+            if(strcmp(regclu.getNombre(),nom) == 0)
+            {
+                cout<< "EQUIPO ENCONTRADO:"<<endl;
+                regclu.mostrar();
+                encontrado = true;
+            }
+        }
+
+        if(!encontrado)
+        {
+            cout<< "NO SE ENCONTRO CLUB CON ESE NOMBRE. REVISE MAYUSCULAS"<<endl;
+        }
+
+        system("pause");
+        break;
+
+
+
+            }
+
+        case 5:
         {
             cout<< "INGRESE EL ID A MODIFICAR"<<endl;
             int id;
@@ -465,7 +505,7 @@ void Menu::menuClubes()
             }
             break;
         }
-        case 5:
+        case 6:
         {
             system("cls");
             cout<<"INGRESE EL ID A DAR DE BAJA"<<endl;
@@ -1724,14 +1764,13 @@ void Menu::menuReportes()
     {
         system("cls");
         cout<<"------------------- MENU REPORTES -------------------"<<endl;
-        cout<<"1.MAXIMO GOLEADOR"<<endl;
+        cout<<"1.MAXIMO GOLEADOR Y TOP"<<endl;
         cout<<"2.CLUB CON MAS GOLES"<<endl;
         cout<<"3.PARTIDOS DE UN CLUB"<<endl;
         cout<<"4.CONTRATO MAS CARO POR SALARIO Y TRANSFERENCIA"<<endl;
         cout<<"5.JUGADORES POR POSICION"<<endl;
-        cout<<"6.TOP GOLEADORES"<<endl;
-        cout<<"7.CLUBES POR NOMBRE"<<endl;
-        cout<<"8.JUGADORES POR EDAD"<<endl;
+        cout<<"6.LISTAR CLUBES ORDENADOS POR NOMBRE"<<endl;
+        cout<<"7.JUGADORES POR EDAD"<<endl;
         cout<<"0.VOLVER"<<endl;
         cout<<"---------------------------------------------------"<<endl;
         cout<<"INGRESE UNA OPCION:"<<endl;
@@ -1748,7 +1787,7 @@ void Menu::menuReportes()
         case 1:
             {
 
-            system("cls");
+    system("cls");
     ArchivoGoles archGol;
     ArchivoJugadores archJug;
 
@@ -1794,31 +1833,46 @@ void Menu::menuReportes()
         }
     }
 
-    int posMax = 0;
-
-    for(int i=1; i<cantidadJugadores; i++)
+       if(cantidadJugadores == 0)
     {
-        if(golesJugador[i] > golesJugador[posMax])
-        {
-            posMax = i;
-        }
+        cout << "NO HAY GOLES ACTIVOS" << endl;
+        system("pause");
+        break;
     }
 
-    int idMaximo = idsJugadores[posMax];
-    int cantidadMaxima = golesJugador[posMax];
+    const int TOP = 5;
+    int topIds[TOP];
+    int topGoles[TOP];
+    int cantTop = 0;
 
-    int posJugador = archJug.buscarPorId(idMaximo);
-
-    if(posJugador != -1)
+    for(int k=0; k<TOP && k<cantidadJugadores; k++)
     {
-        Jugador jug = archJug.leerRegistro(posJugador);
+        int posMax = 0;
+        for(int i=1; i<cantidadJugadores; i++)
+        {
+            if(golesJugador[i] > golesJugador[posMax])
+            {
+                posMax = i;
+            }
+        }
+        topIds[k] = idsJugadores[posMax];
+        topGoles[k] = golesJugador[posMax];
+        golesJugador[posMax] = -1;
+        cantTop++;
+    }
 
-        cout << "MAXIMO GOLEADOR" << endl;
-        cout << "---------------" << endl;
 
-        jug.mostrar();
-
-        cout << "GOLES: " << cantidadMaxima << endl;
+    for(int k=0; k<cantTop; k++)
+    {
+        int pos = archJug.buscarPorId(topIds[k]);
+        if(pos != -1)
+        {
+            Jugador jug = archJug.leerRegistro(pos);
+            if(k == 0) cout << "MAXIMO GOLEADOR" << endl << "---------------" << endl;
+            if(k == 1) cout << endl << "TOP GOLEADORES" << endl << "--------------" << endl;
+            cout << k+1 << ". " << jug.getNombre() << " " << jug.getApellido()
+                 << " - " << topGoles[k] << " goles" << endl;
+        }
     }
 
     system("pause");
@@ -2030,7 +2084,8 @@ void Menu::menuReportes()
         Jugador regJug;
 
         system("cls");
-        cout<< "JUGADORES EN ESA POSICION: " <<endl;
+        cout<< "JUGADORES EN LA POSICION DE ";
+        aux.mostrarPosicion();cout<< ": " <<endl;
 
         for(int i = 0; i < cantJug; i++)
         {
@@ -2046,12 +2101,135 @@ void Menu::menuReportes()
         if(cont == 0)
         {
         system("cls");
-        cout<< "NO HAY JUGADORES EN ESA POSICION " <<endl;
+        cout<< "NO HAY JUGADORES EN LA POSICION DE " <<endl;
+        aux.mostrarPosicion();
         }
         system("pause");
-        break;}
+        break;
+        }
 
+    case 6:
+        {
+        ArchivoClubes archiclu;
+        int cantAct = archiclu.contarActivos();
+        int cantTot = archiclu.contarRegistro();
 
+        system("cls");
+
+        if(cantAct == 0)
+        {
+            cout<< "NO HAY CLUBES ACTIVOS EN EL ARCHIVO"<<endl;
+            system("pause");
+            break;
+        }
+
+        Club* vec = new Club[cantAct];
+        Club regClu;
+        int j=0;
+
+        for (int i = 0; i < cantTot; i++)
+        {
+            regClu = archiclu.leerRegistro(i);
+
+            if(regClu.getEstado())
+            {
+                vec[j] = regClu;
+                j++;
+            }
+        }
+
+        Club aux;
+
+        for(int i = 0; i < cantAct; i++)
+        {
+
+            for(int j = i+1; j < cantAct; j++)
+            {
+                if(strcmp(vec[i].getNombre(),vec[j].getNombre()) > 0)
+                {
+                    aux = vec[i];
+                    vec[i] = vec[j];
+                    vec[j] = aux;
+                }
+            }
+        }
+
+        cout<< "**************************************************"<<endl;
+        cout<< "CLUBES ORDENADOS ALFABETICAMENTE POR NOMBRE: "<<endl;
+        cout<< "**************************************************"<<endl;
+
+        for(int i=0; i< cantAct; i++)
+        {
+            cout<< "#"<<i+1<<" ";
+            vec[i].mostrar();
+            cout<<endl;
+        }
+        system("pause");
+
+        delete [] vec;
+        break;
+        }
+
+    case 7:
+        {
+        system("cls");
+
+        ArchivoJugadores archijug;
+        Jugador regJug;
+
+        int cantTot = archijug.contarRegistros();
+        int cantAct = 0;
+
+        for(int i = 0; i < cantTot; i++)
+        {
+            regJug = archijug.leerRegistro(i);
+
+            if(regJug.getEstado()) cantAct++;
+        }
+
+        Jugador* vec = new Jugador[cantAct];
+        int j = 0;
+
+        for(int i=0;i<cantTot;i++)
+        {
+            regJug = archijug.leerRegistro(i);
+            if(regJug.getEstado())
+            {
+                vec[j] = regJug;
+                j++;
+            }
+        }
+
+        Jugador aux;
+
+        for(int i = 0; i < cantAct; i++)
+        {
+
+            for(int j = i+1; j < cantAct; j++)
+            {
+                if(vec[j].getFechaNacimiento() > vec[i].getFechaNacimiento())
+                {
+                    aux = vec[i];
+                    vec[i] = vec[j];
+                    vec[j] = aux;
+                }
+            }
+        }
+
+        cout<< "**************************************************"<<endl;
+        cout<< "JUGADORES ORDENADOS POR EDAD DE MENOR A MAYOR: "<<endl;
+        cout<< "**************************************************"<<endl;
+
+            for(int i=0;i<cantAct;i++)
+            {
+                cout<< "#"<<i+1<<" ";
+                vec[i].mostrar();
+                cout<<endl;
+            }
+            delete[] vec;
+            system("pause");
+            break;
+        }
 
     case 0:
         return;
