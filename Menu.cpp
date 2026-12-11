@@ -951,7 +951,9 @@ void Menu::menuCanchas()
         case 4:
         {
             ArchivoCancha archireg;
+            ArchivoClubes archiclub;
             Cancha reg;
+
             int id;
 
             cout<< "INGRESE ID DE LA CANCHA A MODIFICAR:"<<endl;
@@ -969,6 +971,15 @@ void Menu::menuCanchas()
                 system("pause");
 
                 reg.cargar(1);
+
+                if(!archiclub.estaActivo(reg.getIdClub()))
+                {
+                    system("cls");
+                    cout<< "EL CLUB SE ENCUENTRA INACTIVO"<<endl;
+                    system("pause");
+                    break;
+                }
+
                 bool res = archireg.modificarRegistro(reg,pos);
 
                 if(res)
@@ -1391,6 +1402,7 @@ bool Menu::cargarGoles(int idpartido, int idequipo, int cantGoles)
             reg.cargar(true);
             reg.setIdPartido(idpartido);
             reg.setIdClub(idequipo);
+
             if(archigol.buscarPorId(reg.getIdPartido(),reg.getIdJugador(),reg.getMinuto())!= -1)
             {
                 cout<< "EL GOL INGRESADO YA ESTABA CARGADO"<<endl;
@@ -1421,6 +1433,19 @@ bool Menu::cargarGoles(int idpartido, int idequipo, int cantGoles)
             }
 
             Jugador regjugador = jugarchi.leerRegistro(posJugador);
+            if(!regjugador.getEstado())
+            {
+                cout<< "EL JUGADOR INGRESADO NO SE ENCUENTRA ACTIVO"<<endl;
+                system("pause");
+                cout<< "DESEA SEGUIR CARGANDO? (Si: s, No: n)"<<endl;
+                cin>>seguir;
+                if(seguir == 's' || seguir == 'S')
+                {
+                valido = false;
+                continue;
+                }else{return false;}
+            }
+
             if(idequipo!=regjugador.getIdClub())
             {
                 cout<< "EL JUGADOR INGRESADO NO PERTENECE AL CLUB."<<endl;
@@ -1675,6 +1700,15 @@ void Menu::menuGoles()
                         break;
                     }
                     regjug = archijug.leerRegistro(posjug);
+
+                    if(!regjug.getEstado())
+                    {
+                        system("cls");
+                        cout<< "EL JUGADOR INGRESADO ESTA INACTIVO"<<endl;
+                        system("pause");
+                        break;
+                    }
+
                     if (regjug.getIdClub() != reg.getIdClub())
                     {
                         system("cls");
@@ -1928,6 +1962,14 @@ void Menu::menuReportes()
 
     int posMax = 0;
 
+    if(cantidadClubes == 0)
+    {
+        system("cls");
+        cout<< "NO HAY GOLES ACTIVOS EN EL ARCHIVO"<<endl;
+        system("pause");
+        break;
+    }
+
     for(int i = 1; i < cantidadClubes; i++)
     {
         if(golesClub[i] > golesClub[posMax])
@@ -2085,7 +2127,7 @@ void Menu::menuReportes()
 
         system("cls");
         cout<< "JUGADORES EN LA POSICION DE ";
-        aux.mostrarPosicion();cout<< ": " <<endl;
+        aux.mostrarPosicion();
 
         for(int i = 0; i < cantJug; i++)
         {
@@ -2187,6 +2229,14 @@ void Menu::menuReportes()
             if(regJug.getEstado()) cantAct++;
         }
 
+        if(cantAct == 0)
+        {
+            system("cls");
+            cout<< "NO SE ENCUENTRAN JUGADORES ACTIVOS EN EL ARCHIVO"<<endl;
+            system("pause");
+            break;
+        }
+
         Jugador* vec = new Jugador[cantAct];
         int j = 0;
 
@@ -2222,7 +2272,7 @@ void Menu::menuReportes()
 
             for(int i=0;i<cantAct;i++)
             {
-                cout<< "#"<<i+1<<" ";
+                cout<< "#"<<i+1<<": ";
                 vec[i].mostrar();
                 cout<<endl;
             }

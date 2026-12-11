@@ -210,10 +210,10 @@ Clasificaciones TablaPosiciones::clasificaciones(int i)
     const int cuposSudamericana = 6;
     const int cuposDescenso = 2;
 
+    if(i == 0) return Clasificaciones::CAMPEON;
     if(i >= _cant - cuposDescenso) return Clasificaciones::DESCENSO;
-    if(i ==0) return Clasificaciones::CAMPEON;
     if(i < cuposLibertadores) return Clasificaciones::LIBERTADORES;
     if(i < (cuposSudamericana + cuposLibertadores)) return Clasificaciones::SUDAMERICANA;
     return Clasificaciones::NULA;
-
 }
+
